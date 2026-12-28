@@ -32,7 +32,7 @@ The GPU is the cornerstone of computational performance for many workloads. When
 
 For machine learning inference, a mid-range GPU might be sufficient, while training large models requires more powerful options. Check framework-specific recommendations, as PyTorch, TensorFlow, and other frameworks may perform differently across GPU types.
 
-For a full list of available GPUs, see [GPU types](/references/gpu-types).
+See [GPU types](/references/gpu-types) for a comparison. The console shows which GPUs are available now.
 
 ### VRAM requirements
 
@@ -48,19 +48,9 @@ When determining your storage needs, account for raw data size, intermediate fil
 
 ## Balancing performance and cost
 
-When selecting a Bnode, consider these strategies for balancing performance and cost:
-
-1. Use right-sized resources for your workload. For development and testing, a smaller Bnode configuration may be sufficient, while production workloads might require more powerful options.
-
-2. Take advantage of spot instances for non-critical or fault-tolerant workloads to reduce costs. For consistent availability needs, on-demand or reserved Bnodes provide greater reliability.
-
-3. For extended usage, explore Brightnode's [savings plans](/bnodes/pricing#savings-plans) to optimize your spending while ensuring access to the resources you need.
-
-## Secure Cloud vs Community Cloud
-
-Secure Cloud operates in T3/T4 data centers with high reliability, redundancy, security, and fast response times to minimize downtime. It's designed for sensitive and enterprise workloads.
-
-Community Cloud connects individual compute providers to users through a peer-to-peer GPU computing platform. Hosts are invite-only and vetted to maintain quality standards. Community Cloud offers competitive pricing with good server quality, though with less redundancy for power and networking compared to Secure Cloud.
+- Start with the smallest GPU option that has enough VRAM for your workload, then move up if you need to.
+- Compare the **Cost Estimate** for each option in the console before you deploy.
+- Stop Bnodes you aren't using. Compute isn't billed while a Bnode is stopped.
 
 ## Next steps
 
@@ -70,4 +60,4 @@ Once you've determined your resource requirements, you can learn how to:
 - [Manage your Bnodes](/bnodes/manage-bnodes).
 - [Connect to a Bnode](/bnodes/connect-to-a-bnode).
 
-Remember that you can always deploy a new Bnode if you requirements evolve. Start with a configuration that meets your immediate needs, then scale up or down based on actual usage patterns and performance metrics.
+Remember that you can always deploy a new Bnode if your requirements change. Start with a configuration that meets your immediate needs, then scale up or down based on actual usage patterns and performance metrics.

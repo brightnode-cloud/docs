@@ -1,64 +1,46 @@
 ---
 title: "Network volumes"
-description: "Persistent, portable storage for your AI workloads."
+description: "Persistent storage that outlives a single Bnode."
 ---
 
-Network volumes are Brightnode's persistent storage layer. They live independently of individual machines, so your datasets, checkpoints, and shared assets remain available even when a Bnode is stopped or deleted.
+A network volume keeps your datasets, checkpoints, and other files when a Bnode is stopped or deleted. The console calls these **volumes**.
 
-## When to use network volumes
+## Create a volume
 
-Use a network volume when you need:
+You can create a volume while deploying a Bnode, or on its own:
 
-- Persistent data that should outlive a single Bnode.
-- Shared storage for datasets, model weights, or generated artifacts.
-- A portable workspace that you can attach to new compute as needed.
-- Direct file management through the [S3-compatible API](/storage/s3-api).
+1. Open the [Volumes page](https://console.brightnode.ai/volumes) in the console.
+2. Click **Create Volume**.
+3. Enter a name.
+4. Choose a storage type, a size, and a region.
+5. Create the volume.
+
+Choose the region where you plan to run your Bnodes. The console has no option to resize a volume, so choose a size with room to grow.
+
+## Storage types
+
+The console offers **SSD Persistent**, **Hyperdisk ML**, and **Hyperdisk Extreme**. The sizes you can choose depend on the type, up to 5 TB.
+
+## Use a volume with a Bnode
+
+1. Start a [new Bnode deployment](https://console.brightnode.ai/bnodes/new).
+2. Under **Storage & Data Persistence**, choose to attach an existing volume, then select it.
+3. Finish the deployment.
+
+The volume is available at `/workspace`. Attach a volume to one Bnode at a time.
+
+## Manage files without a Bnode
+
+On the [Volumes page](https://console.brightnode.ai/volumes), click **Browse Files** to upload files, create folders, and delete files. This works only while the volume isn't attached to a Bnode.
+
+## Delete a volume
+
+Click the trash icon on the volume. A volume that is attached to a Bnode can't be deleted from this page until you delete the Bnode. Deleting a volume permanently removes its files.
 
 ## Pricing
 
-Network volumes are billed monthly by storage size:
-
-- \$0.07 per GB for the first 1 TB.
-- \$0.05 per GB above 1 TB.
+Volumes are billed for as long as they exist, including when no Bnode is using them. The console shows the cost.
 
 <Warning>
-If your account balance cannot cover storage costs, the volume may be terminated and Brightnode cannot recover the lost data. Back up critical information regularly.
+If your account balance reaches zero, your volumes are deleted and the data can't be recovered. Back up important data somewhere outside Brightnode.
 </Warning>
-
-## Create a network volume
-
-1. Open the [Storage page](https://console.brightnode.cloud/volumes) in the Brightnode console.
-2. Select **New Network Volume**.
-3. Choose the datacenter where the volume should live.
-4. Give the volume a descriptive name.
-5. Choose the size in GB.
-6. Select **Create Network Volume**.
-
-<Note>
-You can increase network volume size later, but you cannot decrease it.
-</Note>
-
-## Use a network volume with Bnodes
-
-Attach the volume during Bnode creation so your machine starts with shared persistent storage available.
-
-1. Go to the [Bnodes page](https://console.brightnode.cloud/bnodes).
-2. Start a new Bnode deployment.
-3. Select the network volume you want to attach.
-4. Finish the rest of the deployment flow.
-
-When attached to a Bnode, the volume is typically available at `/workspace`.
-
-## Access a network volume without a machine
-
-Brightnode also provides an [S3-compatible API](/storage/s3-api) for network volumes. This is useful when you want to upload datasets, download artifacts, or automate file management without starting a Bnode first.
-
-Use the S3-compatible API when you want to:
-
-- Preload large datasets before attaching the volume to compute.
-- Sync files from CI or local development environments.
-- Manage files with standard S3 tools such as AWS CLI or Boto3.
-
-## Share data safely
-
-Multiple Bnodes can read from the same volume, but concurrent writes to the same files can still cause conflicts. If your workflow writes to shared paths, add your own locking or job coordination.

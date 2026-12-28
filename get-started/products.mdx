@@ -4,11 +4,7 @@ sidebarTitle: "Product overview"
 description: "Choose the right Brightnode product for inference, compute, and storage."
 ---
 
-Brightnode offers dedicated compute, hosted inference, and shared storage for AI workloads. The current public product surface is built around `Router`, `Models`, `Beams`, `Bnodes`, and `Network volumes`.
-
-<Note>
-Some older docs and examples may still mention `Serverless`, `Hub`, or `Public Endpoints`. In the current product, those ideas map most closely to `Router`, `Models`, and `Beams`.
-</Note>
+Brightnode offers dedicated compute, hosted inference, and shared storage for AI workloads. The products are `Router`, `Models`, `Bnodes`, and `Network volumes`. `Beams` isn't available yet.
 
 ## [Router](/router/overview)
 
@@ -20,15 +16,15 @@ Models is the catalog of model IDs available through the hosted inference API. I
 
 ## [Beams](/beams/overview)
 
-Beams is the preview path for managed model deployments. It is intended for cases where you want dedicated inference capacity and more control over deployment behavior than the shared router provides.
+Beams is for managed model deployments. It isn't available yet, but you can join the waitlist in the console.
 
 ## [Bnodes](/bnodes/overview)
 
-Bnodes give you dedicated GPU or CPU machines with full control over the environment. They are the right fit for training, experiments, notebooks, custom containers, and long-running workloads.
+Bnodes give you dedicated GPU machines for training, experiments, notebooks, and long-running workloads.
 
 ## [Network volumes](/storage/network-volumes)
 
-Network volumes provide portable persistent storage for datasets, checkpoints, and shared assets. They work especially well with Bnodes and can also be managed directly through the S3-compatible API.
+Network volumes provide portable persistent storage for datasets, checkpoints, and shared assets. You attach them to Bnodes, and you can manage their files in the console.
 
 ## Choosing the right option
 
@@ -36,8 +32,6 @@ Choose **Router** when you want the fastest path to production inference with a 
 
 Choose **Models** when you are deciding which hosted model to call through Router and need to compare metadata, context length, pricing, or modality.
 
-Choose **Beams** when you need managed model deployments and are comfortable working with a preview product.
+Choose **Bnodes** when you need a dedicated GPU, a terminal, or an interactive environment.
 
-Choose **Bnodes** when you need full machine control, custom images, or persistent interactive environments.
-
-Choose **Network volumes** when you need portable shared storage that survives the lifecycle of individual machines.
+Choose **Network volumes** when you need persistent storage that survives the lifecycle of individual machines.
