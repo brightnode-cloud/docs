@@ -1,91 +1,62 @@
 ---
 title: "Deploy your first Bnode"
 sidebarTitle: "Quickstart"
-description: "Run code on a remote GPU in minutes."
+description: "Create an account, deploy a GPU Bnode, and run code on it."
 ---
 
-Follow this guide to learn how to create an account, deploy your first GPU Bnode, and use it to execute code remotely.
+Follow this guide to create an account, deploy your first GPU Bnode, and run code on it.
 
 ## Step 1: Create an account
 
-Start by creating a Brightnode account:
+1. [Sign up for Brightnode](https://console.brightnode.ai/sign-up).
+2. Follow the prompts to verify your account.
 
-1. [Sign up here](https://www.console.brightnode.cloud/signup).
-2. Verify your email address.
-3. Set up two-factor authentication (recommended for security).
-
-<Tip>
-  Planning to share compute resources with your team? You can convert your personal account to a team account later.
-</Tip>
+New accounts receive a \$100 signup credit. You can add more credit at any time on the [Billing page](https://console.brightnode.ai/billing).
 
 ## Step 2: Deploy a Bnode
 
-Now that you've created your account, you're ready to deploy your first Bnode:
+1. Open [Deploy a Bnode](https://console.brightnode.ai/bnodes/new) in the console.
+2. Choose a workload, a country, a version, and a GPU option.
+3. Click **View Deployment Summary**.
+4. Under **Storage & Data Persistence**, create or attach a volume if you want to keep your data when the Bnode stops.
+5. Under **Configure Pod**, keep the suggested **Bnode Name** or enter your own.
+6. Check the **Cost Estimate**, then click **Deploy Bnode**.
 
-1. Open the [Deploy Bnode](https://www.console.brightnode.cloud/deploy) in the web interface.
-2. Step through the options on the page and choose a GPU option
-3. Review your Bnode summary and attach storage if necessary.
-4. In the field under **Bnode Name**, keep the default provided or change the name.
-6. Click **Deploy Bnode** to deploy and start your Bnode. You'll be redirected to the Bnode Management page after a few seconds.
+Your Bnode usually takes a few minutes to start.
 
-<Note>
-  If you haven't set up payments yet, you'll be prompted to add a payment method and purchase credits for your account.
-</Note>
+## Step 3: Explore your Bnode
 
-## Step 3: Explore the Bnode detail pane
+The [Bnodes page](https://console.brightnode.ai/bnodes) shows a card for each Bnode. Click the eye icon on a card to open its details:
 
-On the [My Bnodes](https://www.console.brightnode.cloud/my-bnodes) page you can click on the Bnode card to explore Metrics and Logs. You also have action buttons on the card which provide options for connecting to your Bnode so you can execute code on your GPU (after it's done initializing which can take 5-6 minutes, hit refresh to check if it is running).
+- **Overview**: Information about your Bnode, such as its hardware and status.
+- **Metrics**: Utilization metrics for your Bnode.
+- **Logs**: Logs from your container.
 
-You'll find several [built-in utility services](/bnodes/utility-services) including JupyterLab, VS Code Server, system monitoring, and file browser—all pre-configured and ready to use with no setup required.
+## Step 4: Run code in JupyterLab
 
-Take a minute to explore the other tabs:
+1. When your Bnode is running, click the lightning icon on its card to open the services dialog.
+2. Open the JupyterLab URL. If JupyterLab asks for a token, copy it from the same dialog.
+3. Under **Notebook**, select **Python 3 (ipykernel)**.
+4. Type `print("Hello, world!")` in the first cell and run it.
 
-- **Details**: Information about your Bnode, such as hardware specs, pricing, and storage.
-- **Metrics**: Realtime utilization metrics for your Bnode's CPU, memory, and storage.
-- **Logs**: Logs streamed from your container (including stdout from any applications inside) and the Bnode management system.
-
-## Step 4: Execute code on your Bnode with JupyterLab
-
-1. Click on the JupyterLab button to open a JupyterLab workspace on your Bnode.
-2. Under **Notebook**, select **Python 3 (ipykernel)**.
-3. Type `print("Hello, world!")` in the first line of the notebook.
-4. Click the play button to run your code.
-
-And that's it—congrats! You just ran your first line of code on Brightnode.
+You can also click the terminal icon on the card to open a terminal in your browser.
 
 ## Step 5: Clean up
 
-To avoid incurring unnecessary charges, follow these steps to clean up your Bnode resources:
-
-1. Return to the [My Bnodes page](https://www.console.brightnode.cloud/bnodes) and click your running Bnode.
-2. Click the **Stop** button (pause icon) to stop your Bnode.
-3. Click **Stop Bnode** in the modal that opens to confirm.
-
-You'll still be charged a small amount for storage on stopped Bnodes (\$0.20 per GB per month). If you don't need to retain any data on your Bnode, you should terminate it completely.
-
-To terminate your Bnode:
-
-1. Click the **Terminate** button (trash icon).
-2. Click **Terminate Bnode** to confirm.
+To stop paying for compute, click the pause icon on the Bnode card. To remove the Bnode completely, click the trash icon and confirm with **Delete Bnode**.
 
 <Warning>
-  Terminating a Bnode permanently deletes all data that isn't stored in a [network volume](/storage/network-volumes). Be sure that you've saved any data you might need to access again.
-
-  To learn more about how storage works, see the [Bnode storage overview](/bnodes/storage/types).
+  Data on the boot disk is lost when you stop or delete a Bnode. Only files on an attached [volume](/storage/network-volumes), in `/workspace`, are kept. Volumes are billed until you delete them, even when no Bnode is running.
 </Warning>
 
 ## Next steps
 
-Now that you've learned the basics, you're ready to:
-
-- Explore [built-in utility services](/bnodes/utility-services) like VS Code Server, TensorBoard, and system monitoring.
-- Experiment with various options for [accessing and managing Brightnode resources](/get-started/connect-to-Brightnode).
-- Learn how to [choose the right Bnode](/bnodes/choose-a-bnode) for your workload.
-- Review options for [Bnode pricing](/bnodes/pricing).
-- [Explore our tutorials](/tutorials/introduction/overview) for specific AI/ML use cases.
+- Learn about the [built-in utility services](/bnodes/utility-services).
+- Compare [ways to connect to a Bnode](/bnodes/connect-to-a-bnode).
+- [Choose the right Bnode](/bnodes/choose-a-bnode) for your workload.
+- See [how Bnodes are billed](/bnodes/pricing).
 
 ## Need help?
 
-- Join the Brightnode community [on Discord](https://discord.gg/cUpRmau42V).
-- Submit a support request using our [contact page](https://contact.brightnode.cloud/hc/requests/new).
-- Reach out to us via [email](mailto:help@brightnode.cloud).
+- Join the Brightnode community [on Discord](https://discord.gg/K4eDbA2XSD).
+- Use the [contact page](https://brightnode.ai/contact) or [email support](mailto:support@brightnode.ai).

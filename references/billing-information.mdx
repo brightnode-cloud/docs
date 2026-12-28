@@ -1,53 +1,36 @@
 ---
 title: "Billing information"
-description: "Understand how billing works for Bnodes, storage, network volumes, refunds, and spending limits."
+description: "Understand how billing works for Bnodes, volumes, credits, and refunds."
 ---
 
-All billing, including per-hour compute and storage billing, is charged per minute.
+Brightnode is prepaid. You add credit to your account, and usage is deducted from your balance. New accounts receive a \$100 signup credit.
 
-## How billing works
+## Bnode billing
 
-Every Bnode has an hourly cost based on [GPU type](/references/gpu-types). Your Brightnode credits are charged every minute the Bnode is running. If you run out of credits, your Bnodes are automatically stopped and you'll receive an email notification. Bnodes are eventually terminated if you don't refill your credits.
+Bnodes are billed per second while they are running, based on the hourly rate of the GPU option you choose. The console shows the rate in the **Cost Estimate** before you deploy. Compute billing stops when you stop the Bnode.
 
-<Important>
-  Brightnode pre-emptively stops all your Bnodes when your account balance is projected to cover less than 10 minutes of remaining runtime. This ensures your account retains a small balance to help preserve your data volumes. If your balance is completely drained, all Bnodes are subject to deletion. Setting up [automatic payments](https://www.console.brightnode.cloud/user/billing) is recommended to avoid service interruptions.
-</Important>
+Usage is calculated per second but deducted in batches, so your balance can take a few minutes to update.
 
-You must have at least one hour's worth of runtime in your balance to rent a Bnode at your given spec. If your balance is insufficient, consider renting the Bnode on Spot, depositing additional funds, or lowering your GPU spec requirements.
+## Volume billing
 
-## Storage billing
+[Volumes](/storage/network-volumes) are billed for as long as they exist, whether or not they are attached to a running Bnode. Billing stops when you delete the volume.
 
-Storage billing varies depending on Bnode state. Running Bnodes are charged \$0.10 per GB per month for all storage, while stopped Bnodes are charged \$0.20 per GB per month for volume storage.
-
-Storage is charged per minute. You are not charged for storage if the host machine is down or unavailable from the public internet.
-
-## Network volume billing
-
-Network volumes are billed hourly based on storage size. For storage below 1TB, you'll pay \$0.07 per GB per month. Above 1TB, the rate drops to \$0.05 per GB per month.
-
-Network volumes are hosted on storage servers located in the same datacenters where you rent GPU servers. These servers are connected via a high-speed local network (25Gbps to 200Gbps depending on location) and use NVME SSDs for storage.
+## If your balance runs out
 
 <Warning>
-  If your machine-based storage or network volume is terminated due to lack of funds, that disk space is immediately freed up for use by other clients. Brightnode cannot assist in recovering lost storage. Brightnode is not designed as a cloud storage system—storage is provided to support running tasks on GPUs. Back up critical data regularly to your local machine or a dedicated cloud storage provider.
+  When your balance reaches zero, Brightnode terminates your Bnodes **and deletes your volumes**. Deleted data can't be recovered. Keep enough credit in your account, and back up important data somewhere outside Brightnode.
 </Warning>
 
-## Refunds and withdrawals
+There are no automatic payments, so check your balance on the [Billing page](https://console.brightnode.ai/billing) and top up before it runs low.
 
-Brightnode does not offer the option to withdraw your unused balance after depositing funds. When you add funds to your Brightnode account, credits are non-refundable and can only be used for Brightnode services. Only deposit the amount you intend to use.
+## Add credit
 
-If you aren't sure if Brightnode is right for you, you can load as little as \$10 into your account to try things out. Visit the [Discord community](https://discord.gg/pJ3P2DbUUq) to ask questions or email [help@brightnode.cloud](mailto:help@brightnode.cloud). Refunds and trial credits are not currently offered due to processing overhead.
+Add credit by card on the [Billing page](https://console.brightnode.ai/billing). Payments are processed by Stripe.
 
-If you have questions about billing or need assistance planning your Brightnode expenses, contact support at [help@brightnode.cloud](mailto:help@brightnode.cloud).
+## Credits and refunds
 
-## Spending limits
+Credits can only be used for Brightnode services and have no cash value. Payments are non-refundable except where the law requires it or at Brightnode's discretion. See the [terms of service](https://brightnode.ai/terms) for the full conditions, including when credits expire.
 
-Spending limits are implemented for newer accounts to prevent fraud. These limits grow over time and should not impact normal usage. If you need an increased spending limit, [contact support](https://www.brightnode.cloud/contact) and share your use case.
+## Get help
 
-### Payment methods
-
-Brightnode accepts several payment methods for funding your account:
-
-1. **Credit Card**: You can use your credit card to fund your Brightnode account. However, be aware that card declines are more common than you might think, and the reasons for them might not always be clear. If you're using a prepaid card, it's recommended to deposit in transactions of at least \$100 to avoid unexpected blocks due to Stripe's minimums for prepaid cards. For more information, review [cards accepted by Stripe](https://stripe.com/docs/payments/cards/supported-card-brands?ref=blog.brightnode.cloud).
-3. **Business Invoicing**: For large transactions (over \$5,000), Brightnode offers business invoicing through ACH, credit card, Coinbase, and local and international wire transfers.
-
-If you're having trouble with your card payments, you can contact [Brightnode support](https://www.brightnode.cloud/contact) for assistance.
+For billing questions, use the [contact page](https://brightnode.ai/contact) or email [support@brightnode.ai](mailto:support@brightnode.ai).

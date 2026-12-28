@@ -1,150 +1,54 @@
 ---
 title: "Connect to a Bnode with SSH"
 sidebarTitle: "Connect with SSH"
-description: "Manage Bnodes from your local machine using SSH."
+description: "Open a shell on your Bnode from your own terminal."
 ---
 
-Connecting to a Bnode through an SSH (Secure Shell) terminal provides a secure and reliable method for interacting with your instance. Use this to manage long-running processes, critical tasks, or when you need the full capabilities of a shell environment.
+Brightnode connects you to your Bnode through an SSH gateway. You sign in with an SSH key. Password login is disabled.
 
-Every Bnode offers the ability to connect through SSH using the [basic proxy method](#basic-ssh-with-key-authentication) below (which does not support commands like SCP or SFTP), but not all Bnodes support the [full public IP method](#full-ssh-via-public-ip-with-key-authentication).
+<Note>
+The gateway gives you a shell. It doesn't support SCP, SFTP, or port forwarding. To move files, see [Transfer files](/bnodes/storage/transfer-files).
+</Note>
 
-You can also SSH into a Bnode using a [password-based method](#password-based-ssh) if you want a simple and fast way to enable SSH access without setting up SSH keys. SSH key authentication is recommended for most use cases, as it provides greater security and convenience for repeated use.
-
-## Generate an SSH key and add it to your Brightnode account
+## Connect
 
 <Steps>
   <Step title="Generate an SSH key">
-    Run this command on your local terminal to generate an SSH key, replacing `YOUR_EMAIL@DOMAIN.COM` with your actual email:
+    If you don't have a key, create one on your own computer:
 
     ```sh
-    ssh-keygen -t ed25519 -C "YOUR_EMAIL@DOMAIN.COM"
+    ssh-keygen -t ed25519
     ```
 
-    This saves a public/private key pair on your local machine to `~/.ssh/id_ed25519.pub` and `~/.ssh/id_ed25519` respectively.
-
-    <Warning>
-      If you are using Command Prompt on Windows instead of the Linux terminal or WSL, your public and private key pair will be saved to `C:\Users\YOUR_USER_ACCOUNT\.ssh\id_ed25519.pub` and `C:\Users\YOUR_USER_ACCOUNT\.ssh\id_ed25519`, respectively.
-    </Warning>
+    This saves a private key to `~/.ssh/id_ed25519` and a public key to `~/.ssh/id_ed25519.pub`.
   </Step>
-  <Step title="Retrieve your public SSH key">
-    Run this command on your local terminal to retrieve the public SSH key you just generated:
-
+  <Step title="Copy your public key">
     ```sh
     cat ~/.ssh/id_ed25519.pub
     ```
 
-    This will output something similar to this:
-
-    ```sh
-    ssh-ed25519 AAAAC4NzaC1lZDI1JTE5AAAAIGP+L8hnjIcBqUb8NRrDiC32FuJBvRA0m8jLShzgq6BQ YOUR_EMAIL@DOMAIN.COM
-    ```
+    Copy the whole line, starting with `ssh-ed25519`.
   </Step>
-  <Step title="Add the key to your Brightnode account">
-    Copy and paste your public key from the previous step into the **SSH Public Keys** field in your [Brightnode user account settings](https://www.console.brightnode.cloud/user/settings).
+  <Step title="Add the key in the console">
+    On the [Bnodes page](https://console.brightnode.ai/bnodes), click the key icon on a running Bnode and paste your key into **Public Key**, then save it.
 
-    <Warning>
-      If you need to add multiple SSH keys to your Brightnode account, make sure that each key pair is on its own line in the **SSH Public Keys** field.
-    </Warning>
-  </Step>
-</Steps>
-
-## Basic SSH with key authentication
-
-All Bnodes provide a basic SSH connection that is proxied through Brightnode's systems. This method does not support commands like SCP (Secure Copy Protocol) or SFTP (SSH File Transfer Protocol).
-
-<Steps>
-  <Step title="Generate an SSH key pair">
-    Ensure you have an [SSH key pair](#generate-an-ssh-key-and-add-it-to-your-Brightnode-account) generated on your local machine and added to your Brightnode account.
-  </Step>
-  <Step title="Open your Bnode's connect tab">
-    Navigate to the [Bnodes page](https://console.brightnode.cloud/bnodes) in the Brightnode console. Select the Bnode you want to connect to from the list to open its connection options.
-  </Step>
-  <Step title="Copy the SSH command">
-    In the Bnode's **Connect** tab, copy the command listed under **SSH**. It should look something like this:
-
-    ```sh
-    ssh 8y5rumuyb50m78-6441103b@ssh.brightnode.cloud -i ~/.ssh/id_ed25519
-    ```
-
-    <Warning>
-      If you saved your key to a custom location, use that specific path after the `-i` flag instead.
-    </Warning>
+    Brightnode also tries to add the key to your running Bnodes. If you can't connect to a Bnode that was already running, deploy a new one after saving the key.
   </Step>
   <Step title="Run the SSH command">
-    Run the copied command in your local terminal to connect to your Bnode.
-  </Step>
-</Steps>
-
-## Full SSH via public IP with key authentication
-
-For full SSH capabilities, including SCP and SFTP for file transfers, you need to rent an instance that supports a public IP address and ensure an SSH daemon is running within your Bnode.
-
-If you're using a Brightnode official template such as Brightnode PyTorch or Stable Diffusion, full SSH access is already configured for you, so no additional setup is required.
-
-However, if you're using a custom template, ensure that TCP port 22 is exposed and that the SSH daemon is running inside your Bnode. If it isn't, add the Docker command below to your template. Or, if you already have a custom start command, replace `sleep infinity` at the end of your command with this one:
-
-```sh
-bash -c 'apt update; \
-DEBIAN_FRONTEND=noninteractive apt-get install openssh-server -y; \
-mkdir -p ~/.ssh; \
-cd ~/.ssh; \
-chmod 700 ~/.ssh; \
-echo "$PUBLIC_KEY" >> authorized_keys; \
-chmod 700 authorized_keys; \
-service ssh start; \
-sleep infinity'
-```
-
-Once you're sure that the SSH daemon is running, you can connect to your Bnode by following these steps:
-
-<Steps>
-  <Step title="Generate an SSH key pair">
-    Ensure you have an [SSH key pair](#generate-an-ssh-key-and-add-it-to-your-Brightnode-account) generated on your local machine and added to your Brightnode account.
-  </Step>
-  <Step title="Verify SSH daemon is running">
-    An SSH daemon must be started in your Bnode. Brightnode official templates, such as "Brightnode PyTorch", often have this pre-configured. If you're using a custom template, ensure TCP port 22 is exposed and the SSH daemon is started. Refer to the [Use SSH guide](/bnodes/configuration/use-ssh) for commands to include in your custom Docker template.
-  </Step>
-  <Step title="Open your Bnode's connect tab">
-    Navigate to the [Bnodes page](https://console.brightnode.cloud/bnodes) in the Brightnode console. Select the Bnode you want to connect to from the list to open its connection options.
-  </Step>
-  <Step title="Copy the SSH command">
-    In the Bnode's **Connect** tab, copy the command listed under **SSH over exposed TCP**. It should look something like this:
+    Copy the command from the same dialog. It looks like this:
 
     ```sh
-    ssh root@213.173.108.12 -p 17445 -i ~/.ssh/id_ed25519
+    ssh -i ~/.ssh/id_ed25519 -p 2222 BNODE_NAME@ssh.REGION.brightnode.ai
     ```
 
-    <Warning>
-      If you saved your key to a custom location, use that specific path after the `-i` flag instead.
-    </Warning>
-  </Step>
-  <Step title="Run the SSH command">
-    Run the copied command in your local terminal to connect to your Bnode.
+    If your private key is stored somewhere else, change the path after `-i`.
   </Step>
 </Steps>
 
-The SSH command above has the following structure:
+You are signed in as the `ubuntu` user. Root login is disabled.
 
-```sh
-ssh root@[POD_IP_ADDRESS] -p [SSH_PORT] -i [PATH_TO_SSH_KEY]
-```
+## Troubleshooting
 
-Where:
-
-- `root`: Your assigned username for the Bnode (typically `root`).
-- `[POD_IP_ADDRESS]`: The public IP address of your Bnode.
-- `[SSH_PORT]`: The designated public SSH port for your Bnode.
-- `[PATH_TO_SSH_KEY]`: The local file path to your private SSH key.
-
-## Troubleshooting SSH key authentication
-
-If you're asked for a password when connecting to your Bnode via SSH, this means something is not set up correctly. Brightnode does not require a password for SSH connections, as authentication is handled entirely through your SSH key pair.
-
-Here are some common reasons why this might happen:
-
-- If you copy and paste the key _fingerprint_ (which starts with `SHA256:`) into your Brightnode user settings instead of the actual public key (the contents of your `id_ed25519.pub` file), authentication will fail.
-- If you omit the encryption type at the beginning of your public key when pasting it into your Brightnode user settings (for example, leaving out `ssh-ed25519`), the key will not be recognized.
-- If you add multiple public keys to your Brightnode user settings but do not separate them with a newline, only the first key will work. Each key must be on its own line.
-- If you specify the wrong file path to your private key when connecting, SSH will not be able to find the correct key (`No such file or directory` error).
-- If your private key file is accessible by other users on your machine, SSH may refuse to use it for security reasons (`bad permissions` error).
-- If your SSH configuration file (`~/.ssh/config`) points to the wrong private key, you will also be prompted for a password. Make sure the `IdentityFile` entry in your config file matches the private key that corresponds to the public key you added to your Brightnode account.
+- **Permission denied**: Check that you saved the full contents of the `.pub` file, not its `SHA256:` fingerprint, and that `-i` points to the matching private key.
+- **Unprotected private key file**: Run `chmod 600 ~/.ssh/id_ed25519`.
+- **Bnode not found or not ready**: Check the Bnode name in the command, and that the Bnode is running.

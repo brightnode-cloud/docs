@@ -4,7 +4,7 @@ description: "Learn how to run dedicated compute, hosted inference, and shared s
 sidebarTitle: "Introduction"
 ---
 
-Brightnode gives you dedicated compute, hosted inference, and shared storage for AI workloads. Use Bnodes when you want full control over the machine, and use the hosted inference stack when you want a single OpenAI-compatible endpoint for model access.
+Brightnode gives you dedicated compute, hosted inference, and shared storage for AI workloads. Use Bnodes when you want a dedicated GPU machine, and use the hosted inference stack when you want a single OpenAI-compatible endpoint for model access.
 
 ## Get started
 
@@ -39,41 +39,35 @@ Brightnode's hosted inference experience is built around a shared router, a mode
   <Card title="Usage" icon="chart-line" iconType="solid" href="/usage/overview">
     Track requests, tokens, latency, and cost in the console.
   </Card>
-  <Card title="Beams preview" icon="wand-magic-sparkles" iconType="solid" href="/beams/overview">
-    Learn how preview model deployments fit into the inference stack.
+  <Card title="Beams" icon="wand-magic-sparkles" iconType="solid" href="/beams/overview">
+    Managed model deployments. Not available yet.
   </Card>
 </CardGroup>
 
 ## Compute and storage
 
-Use Bnodes when you need full environment control, persistent sessions, and custom containers. Use network volumes when you want portable storage that survives machine lifecycles.
+Use Bnodes when you need a dedicated GPU environment. Use network volumes when you want storage that outlives a single machine.
 
 <CardGroup>
   <Card title="Bnodes" icon="server" iconType="solid" href="/bnodes/overview">
-    Launch dedicated GPU or CPU machines for training, experimentation, and long-running services.
+    Launch dedicated GPU machines for training, experimentation, and long-running services.
   </Card>
   <Card title="Network volumes" icon="hard-drive" iconType="solid" href="/storage/network-volumes">
-    Keep data persistent across Bnodes and shared workflows.
-  </Card>
-  <Card title="S3-compatible API" icon="database" iconType="solid" href="/storage/s3-api">
-    Upload and manage network volume data without starting a machine.
+    Keep data when a Bnode is stopped or deleted.
   </Card>
   <Card title="Utility services" icon="toolbox" iconType="solid" href="/bnodes/utility-services">
-    Use built-in tools such as JupyterLab, VS Code Server, and vLLM.
+    Use built-in tools such as JupyterLab and VS Code Server.
   </Card>
 </CardGroup>
 
 ## Support
 
 <CardGroup>
-  <Card title="Contact" icon="headset" iconType="solid" href="https://contact.brightnode.cloud">
+  <Card title="Contact" icon="headset" iconType="solid" href="https://brightnode.ai/contact">
     Submit a support request using our contact page.
   </Card>
-  <Card title="Email" icon="envelope" iconType="solid" href="mailto:help@brightnode.cloud">
-    Email [help@brightnode.cloud](mailto:help@brightnode.cloud) for direct support.
-  </Card>
-  <Card title="Status page" icon="chart-line" iconType="solid" href="https://status.brightnode.cloud/">
-    Check the status of Brightnode services and infrastructure.
+  <Card title="Email" icon="envelope" iconType="solid" href="mailto:support@brightnode.ai">
+    Email [support@brightnode.ai](mailto:support@brightnode.ai) for direct support.
   </Card>
   <Card title="Discord" icon="discord" href="https://discord.gg/K4eDbA2XSD">
     Join the Brightnode community on Discord.

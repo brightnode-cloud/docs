@@ -89,8 +89,7 @@
           {
             "group": "Storage",
             "pages": [
-              "storage/network-volumes",
-              "storage/s3-api"
+              "storage/network-volumes"
             ]
           },
           {
@@ -108,20 +107,20 @@
   "logo": {
     "dark": "/logo/LogoDark.png",
     "light": "/logo/LogoLight.png",
-    "href": "https://brightnode.cloud"
+    "href": "https://brightnode.ai"
   },
   "navbar": {
     "links": [
       {
         "label": "Brightnode console",
-        "href": "https://console.brightnode.cloud",
+        "href": "https://console.brightnode.ai",
         "icon": "square-terminal"
       }
     ]
   },
   "footer": {
     "socials": {
-      "discord": "https://discord.gg/xUsSaY2B",
+      "discord": "https://discord.gg/K4eDbA2XSD",
       "x": "https://twitter.com/brightnode_cloud",
       "instagram": "https://www.instagram.com/brightnode.cloud"
     }
