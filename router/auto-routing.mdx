@@ -20,7 +20,7 @@ Pass one of these as the `model` field in your request:
 ## Quickstart
 
 ```bash
-curl https://api.brightnode.cloud/v1/chat/completions \
+curl https://api.brightnode.ai/api/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $BRIGHTNODE_API_KEY" \
   -d '{
@@ -43,18 +43,18 @@ The `auto` strategy classifies your request into one of three quality tiers base
 - **System prompt complexity** — detailed instructions indicate sophisticated use
 - **Keywords** — terms like "analyze", "compare", "step by step", and "critique" signal complex reasoning
 
-| Tier      | When it's used                          | Example models                        |
-| --------- | --------------------------------------- | ------------------------------------- |
-| Economy   | Short, simple requests                  | Llama 3.1 8B, Claude Haiku, Gemma 4B |
-| Standard  | Moderate complexity, basic code tasks   | Llama 70B, Claude Sonnet, Qwen 32B   |
-| Premium   | Complex reasoning, long context, analysis | Claude Opus, DeepSeek R1, Llama 405B |
+| Tier     | When it's used                            | Example models                          |
+| -------- | ----------------------------------------- | --------------------------------------- |
+| Economy  | Short, simple requests                    | Llama 3.1 8B, Claude Haiku, Gemma 3 4B  |
+| Standard | Moderate complexity, basic code tasks     | Llama 3.3 70B, Claude Sonnet, Qwen3 32B |
+| Premium  | Complex reasoning, long context, analysis | Claude Opus, Qwen3 235B, GPT-OSS 120B   |
 
 ## Combining with provider hints
 
 You can combine virtual model IDs with the `provider` field to restrict which backends are considered:
 
 ```bash
-curl https://api.brightnode.cloud/v1/chat/completions \
+curl https://api.brightnode.ai/api/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $BRIGHTNODE_API_KEY" \
   -d '{
@@ -81,14 +81,14 @@ The response body's `model` field also reflects the concrete model that served t
 
 ## Pricing
 
-You are charged at the rate of whichever concrete model is selected. There is no additional fee for using auto-routing. Pricing for each model is listed on the [Models](/models/overview) page.
+You're charged at the rate of whichever concrete model is selected, plus the 5.5% router fee that applies to all [Router](/router/overview#pricing) usage. Auto routing itself adds no further charge. Pricing for each model is listed on the [Models](/models/overview) page.
 
 ## Discovery
 
-Virtual model IDs appear in the `GET /v1/models` response with `is_virtual: true` in their metadata, so your application can discover them programmatically:
+Virtual model IDs appear in the `GET /api/v1/models` response with `is_virtual: true` in their metadata, so your application can discover them programmatically:
 
 ```bash
-curl https://api.brightnode.cloud/v1/models \
+curl https://api.brightnode.ai/api/v1/models \
   -H "Authorization: Bearer $BRIGHTNODE_API_KEY" \
   | jq '.data[] | select(.metadata.is_virtual == true) | .id'
 ```
